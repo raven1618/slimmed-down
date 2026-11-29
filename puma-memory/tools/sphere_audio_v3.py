@@ -32,7 +32,9 @@ e[-3 * SR:] *= fade(3 * SR, True)[:, None]; st[int(AT * SR):int(AT * SR) + len(e
 g1 = db(-1) / np.abs(st).max(); st *= g1
 wavfile.write("sphere_audio/v3/Esfera_soundtrack_v3.wav", SR, (st * 2147483647).astype(np.int32))
 # ---- 3. + sphere VO, same subtle duck as before (bed -7 dB, -3 dB under the voice) ----
-v = load("vo_esfera/esfera.wav"); v = np.pad(v, ((0, max(0, NO - len(v))), (0, 0)))[:NO]
+import os
+# Nov 29: approved VO = vo_esfera/v2/audio_esfera.m4a (SPHERE_VO)
+v = load(os.environ.get("SPHERE_VO", "vo_esfera/esfera.wav")); v = np.pad(v, ((0, max(0, NO - len(v))), (0, 0)))[:NO]
 hop = 960; r = np.sqrt(np.mean(v[:NO // hop * hop].reshape(-1, hop, 2) ** 2, axis=(1, 2))); act = (20 * np.log10(r + 1e-9) > -45).astype(float)
 g = act.copy()
 for i in range(len(g)):
@@ -44,5 +46,5 @@ mix = st * (db(-7) * db(-3 * env))[:, None] + v; g2 = db(-1) / np.abs(mix).max()
 loop_out = loop * g1 * db(-7) * g2                                # same gain as the opening's first 6 s: no level change at the cut
 wavfile.write("sphere_audio/v3/Pulso_loop_60s.wav", SR, (loop_out * 2147483647).astype(np.int32))
 print("cut check: max |loop[0:5.6]-mix[0:5.6]| =", np.abs(loop_out[:int(5.6*SR)] - mix[:int(5.6*SR)]).max())
-wavfile.write("sphere_audio/v3/Esfera_mezcla_v3.wav", SR, (mix * 2147483647).astype(np.int32))
+wavfile.write(os.environ.get("SPHERE_MIX_OUT", "sphere_audio/v3/Esfera_mezcla_v3.wav"), SR, (mix * 2147483647).astype(np.int32))
 print("loop s", round(len(loop) / SR, 3), "opening s", NO / SR)
