@@ -11,6 +11,7 @@ OUT = R + "puma-kb/production/esfera/"
 SC = float(sys.argv[1]) if len(sys.argv) > 1 else 0.5
 STILLS = [float(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else None
 EW, EH = int(2688 * SC), int(1296 * SC); FPS = 30
+GL = SC / 0.5                                 # glow radii were tuned at the 0.5 review size: scale them so the full-res master glows the same (approved look)
 DN = EH                                     # disc (front composition) size in px
 GREEN = np.array([60, 255, 40], np.float32); CORE = np.array([225, 255, 215], np.float32)
 
@@ -100,7 +101,7 @@ def green_fill(cent, Q):
     dots = (np.sin(140 * Q[..., 0]) * np.sin(140 * Q[..., 1]) * np.sin(140 * Q[..., 2]))
     return base * (1 - k) + hi * k + (dots > 0.25)[..., None] * 9
 
-SW = 0.0016 / SC ** 0.5 * 2                                           # seam width (score units)
+SW = 0.0016 / 0.5 ** 0.5 * 2                                           # seam width (score units)
 
 # ---------- text / disc compositing (front + back copies, see sphere_proj.py) ----------
 sys.path.insert(0, R + "tools"); import sphere_proj as SPJ
@@ -359,7 +360,7 @@ def _intro_frame(tl):
     return PL_INTRO[a + (k if k < (b - a) else 2 * (b - a) - k)]       # then a calm ping-pong of the intertwined strands
 def bloom(L, k=0.6):
     sm = cv2.resize(L, (EW // 4, EH // 4), interpolation=cv2.INTER_AREA)
-    g = cv2.GaussianBlur(sm, (0, 0), 6) * 0.6 + cv2.GaussianBlur(sm, (0, 0), 18) * 0.4
+    g = cv2.GaussianBlur(sm, (0, 0), 6 * GL) * 0.6 + cv2.GaussianBlur(sm, (0, 0), 18 * GL) * 0.4
     return L + cv2.resize(g, (EW, EH)) * k
 def light_over(fr, L, k=1.4, dark=0.45):
     """light that reads over bright footage: a soft dark halo under the strands, then screen the light on top."""
@@ -375,7 +376,7 @@ def laser_band(t, inten=1.0):
     out = np.zeros((EH, EW, 3), np.float32)
     offs = [-0.075, -0.052, -0.031, -0.012, 0.006, 0.024, 0.045, 0.068]   # wider spread: strands read separately
     for k, o in enumerate(offs):
-        w = (0.0042 + 0.0018 * (k % 3)) / max(SC, 0.5) * 0.5             # strand width: ~1.5-2.5 px at preview, crisp at 2688
+        w = (0.0042 + 0.0018 * (k % 3)) / 0.5 * 0.5             # strand width: ~1.5-2.5 px at preview, crisp at 2688
         dd = np.abs(d - o - 0.0025 * np.sin(0.9 * LON + 0.7 * t + k))
         core = np.exp(-(dd / w) ** 2)
         # streaks: bright dashes travelling along the strand (left to right, the puma's direction)
@@ -388,7 +389,7 @@ def laser_band(t, inten=1.0):
     g = np.exp(-(np.abs(d) / 0.07) ** 2) * 0.22 + np.exp(-np.abs(d) / 0.12) * 0.08
     out += g[..., None] * LASER_GLOW * 0.6
     sm_ = cv2.resize(out, (EW // 4, EH // 4), interpolation=cv2.INTER_AREA)
-    blo = cv2.GaussianBlur(sm_, (0, 0), 2) * 0.7 + cv2.GaussianBlur(sm_, (0, 0), 8) * 0.45
+    blo = cv2.GaussianBlur(sm_, (0, 0), 2 * GL) * 0.7 + cv2.GaussianBlur(sm_, (0, 0), 8 * GL) * 0.45
     return (out + cv2.resize(blo, (EW, EH))) * inten
 def swoosh(t, inten=1.0, rim=False, **_):
     inten = inten * beam_boost(t)
@@ -529,11 +530,11 @@ def lower_black(fr, t, alpha=1.0):
     for k, o in enumerate((0.13, 0.21, 0.31, 0.44)):                   # thin streaks drifting left -> right, fading with depth
         dd = np.abs(dep - o - 0.012 * np.sin(1.3 * LON + 0.5 * t + k))
         dash = 0.25 + 0.75 * np.clip(np.sin((ph_ + (60 + 18 * k) * t - 53 * k) * np.pi / 40), 0, 1) ** 3
-        fx += np.exp(-(dd / (0.0045 / max(SC, 0.5) * 0.5)) ** 2) * dash * (0.55 - 0.1 * k)
+        fx += np.exp(-(dd / (0.0045 / 0.5 * 0.5)) ** 2) * dash * (0.55 - 0.1 * k)
     glow = np.exp(-dep / 0.09) * 0.35 + np.exp(-dep / 0.3) * 0.08          # the band's light spilling down
     L = (fx[..., None] * LASER_LIME * 0.55 + glow[..., None] * LASER_GLOW * 0.5) * (d < 0)[..., None]
     sm_ = cv2.resize(L, (EW // 4, EH // 4), interpolation=cv2.INTER_AREA)
-    L = L + cv2.resize(cv2.GaussianBlur(sm_, (0, 0), 3), (EW, EH)) * 0.6
+    L = L + cv2.resize(cv2.GaussianBlur(sm_, (0, 0), 3 * GL), (EW, EH)) * 0.6
     return out + L * m
 
 def wipe(t, t0, dur=0.6):
