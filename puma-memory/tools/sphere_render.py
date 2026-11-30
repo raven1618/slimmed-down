@@ -548,6 +548,12 @@ TL = dict(pulse0=0.4, pulseN=5, pulse_dt=1.05, open=6.0, ball=7.4, somos=8.6, lo
           txt_global=14.2, txt_40=16.8, txt_cal=19.4, zoom=21.6, py=23.0, km=25.6, entrega=29.0, destino=33.8,
           calidad=36.6, juntos=39.4, collage=46.4, pulse2=49.2, ballspin=52.6, kick=52.6, kv_flash=57.6, logo2=58.2, cat_in=59.2,
           logro=61.4, hoy=63.2, listos=64.8, y2027=67.0, kv=67.8, end=75.2)
+import os as _os
+CUT40 = 2.6 if _os.environ.get("CUT40", "1") == "1" else 0.0   # client Nov 30: "+40 PAÍSES" card and its VO removed; everything after moves up 2.6 s
+if CUT40:
+    for _k in list(TL):
+        if TL[_k] >= 19.4: TL[_k] = round(TL[_k] - CUT40, 3)
+    TL["txt_40"] = TL["txt_cal"]                                # GLOBAL hands straight to CALIDAD INTERNACIONAL
 ENTREGA = ["2_entrega/p2_cilindro.png", "2_entrega/p3_aerea02.jpg", "2_entrega/p4_convoy.png", "2_entrega/p4_ladario03.jpg", "2_entrega/p5_DSC3209.tif"]
 DESTINO = [("3_destino/p1_eess.jpg", 0.6), ("3_destino/p2_aeropuerto.jpg", 0.25)]   # airport: crop away the airline tail (right)
 IN = R + "esfera_in/"
@@ -734,7 +740,7 @@ def kick_to_kv(fr, t):
     out = fr * (1 - a) + ball * a
     return out + bloom(neon(d, SW, 1.0, Q=Q, t=t), 0.8) * math.sin(math.pi * min(max(p, 0), 1)) * 0.5
 
-SHIP_AT, SHIP_D = 21.6, 3.2  # KM is truck-only now;                                           # client Nov 26: tanker ship right after CALIDAD INTERNACIONAL ("sabemos de qué estamos hablando")
+SHIP_AT, SHIP_D = 21.6 - CUT40, 3.2  # KM is truck-only now;                                           # client Nov 26: tanker ship right after CALIDAD INTERNACIONAL ("sabemos de qué estamos hablando")
 def ship_scene(t):
     f = fish_frame("J2_anim.mp4", t - SHIP_AT + 0.3)
     f = lower_black(f, t); f = light_over(f, swoosh(t, 1.0), 1.6, 0.5); return puma_put(f, t)
