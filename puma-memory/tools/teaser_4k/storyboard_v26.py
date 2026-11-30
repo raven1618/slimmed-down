@@ -6,7 +6,7 @@ Cycle per slide: image moment -> light born at the subject -> the light pulls th
 text in beats (halo + whole-screen glow) -> 45-degree light sweep reveals the next image.
 Reuses the tested helpers (light, typography, close card) from storyboard_v3.py.
 """
-import sys, math, importlib.util, subprocess, numpy as np, cv2
+import os, sys, math, importlib.util, subprocess, numpy as np, cv2
 from PIL import Image
 cfg = sys.argv[1]; only = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else None
 sys.argv = ["sb", cfg]
@@ -368,7 +368,7 @@ OUT_FPS = C.get("out_fps", 30)
 def pipe30(path, w, h):
     if K != 1:   # 4K master: the 3840x712 canvas (2 x 1920x356) -> the screen's 3840x708, high-quality H.264
         return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(OUT_FPS), "-i", "-",
-                                 "-vf", "scale=3840:708:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-profile:v", "high", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
+                                 "-vf", "scale=3840:708:flags=lanczos", "-c:v", "libx264", "-preset", "slow"] + (["-b:v", os.environ["SB_BITRATE"], "-maxrate", os.environ["SB_BITRATE"], "-bufsize", "40M"] if os.environ.get("SB_BITRATE") else ["-crf", "12"]) + ["-profile:v", "high", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
     return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(OUT_FPS), "-i", "-",
                              "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
 TAG = "" if K == 1 else "_3840x708"
