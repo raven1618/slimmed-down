@@ -7,4 +7,4 @@ while [ $# -gt 1 ]; do a=$1; b=$2; shift; [ -n "$STOP" ] && [ $a -ge $STOP ] && 
   [ "$n" = "$((b-a))" ] || $S/venv/bin/python sphere_chunk.py $a $b $f || { echo "FAIL $a"; exit 1; }
   n=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 $f 2>/dev/null); [ "$n" = "$((b-a))" ] || { echo "SHORT $a $n"; exit 1; }
   echo "file '$f'" >> $C/list.txt; done
-ffmpeg -v error -y -f concat -safe 0 -i $C/list.txt -i $S/sphere_audio/v3/Esfera_mezcla_v4_VOaprobada.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest /home/user/slimmed-down/review_nov28/masters_4k/Esfera_apertura_2688x1296.mp4 && echo CONCAT_OK
+ffmpeg -v error -y -f concat -safe 0 -i $C/list.txt -i $S/sphere_audio/v3/Esfera_mezcla_v7.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest /home/user/slimmed-down/review_nov28/masters_4k/Esfera_apertura_2688x1296.mp4 && echo CONCAT_OK

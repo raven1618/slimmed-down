@@ -25,7 +25,7 @@ if __name__ == "__main__":
         print("seam", round(np.abs(f0 - fl).mean(), 3), "step", round(np.abs(f1 - f0).mean(), 3)); sys.exit()
     tag = f"{SR.EW}x{SR.EH}"
     pe = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{SR.EW}x{SR.EH}", "-r", str(SR.FPS), "-i", "-",
-                           "-c:v", "prores_ks", "-profile:v", "3", "-pix_fmt", "yuv422p10le", out + f"Esfera_loop_equirect_{tag}.mov"], stdin=subprocess.PIPE)
+                           "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p", out + f"Esfera_loop_equirect_{tag}.mp4"], stdin=subprocess.PIPE)
     VW = 1080
     pv = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{VW}x{VW // 2}", "-r", str(SR.FPS), "-i", "-",
                            "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", out + "Esfera_loop_vista_frente_dorso.mp4"], stdin=subprocess.PIPE)
