@@ -549,7 +549,8 @@ TL = dict(pulse0=0.4, pulseN=5, pulse_dt=1.05, open=6.0, ball=7.4, somos=8.6, lo
           calidad=36.6, juntos=39.4, collage=46.4, pulse2=49.2, ballspin=52.6, kick=52.6, kv_flash=57.6, logo2=58.2, cat_in=59.2,
           logro=61.4, hoy=63.2, listos=64.8, y2027=67.0, kv=67.8, end=75.2)
 import os as _os
-CUT40 = 2.6 if _os.environ.get("CUT40", "1") == "1" else 0.0   # client Nov 30: "+40 PAÍSES" card and its VO removed; everything after moves up 2.6 s
+CUT40 = 2.6 if _os.environ.get("CUT40", "0") == "1" else 0.0   # Dec 1: client wants the scene back (length unchanged); only the +40 card is hidden (HIDE40)
+HIDE40 = True   # client Nov 30: "+40 PAÍSES" card and its VO removed; everything after moves up 2.6 s
 if CUT40:
     for _k in list(TL):
         if TL[_k] >= 19.4: TL[_k] = round(TL[_k] - CUT40, 3)
@@ -793,6 +794,7 @@ def _render(t):
                                 ("txt_40", [("+40", "black", 0.26, LIME), ("PAÍSES", "black", 0.14, W_)], "txt_cal"),
                                 ("txt_cal", [("CALIDAD", "black", 0.15, W_), ("INTERNACIONAL", "black", 0.12, LIME)], "zoom"),
                                 ("py", [("Y EN", "bold", 0.08, W_), ("PARAGUAY", "black", 0.17, W_)], "km")):
+            if HIDE40 and key == "txt_40": continue           # client: "+40 PAÍSES" removed (text + VO), the globe scene stays
             if T[key] <= t < T[nxt]: fr = mg_put(fr, {"txt_global": "global", "txt_40": "40", "txt_cal": "cal", "py": "py"}[key], t - T[key])
         if t >= T["km"] - 0.8:
             fr = reveal(fr, scene_full(0, t), t, T["km"] - 0.8, 0.8)
