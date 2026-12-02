@@ -48,6 +48,18 @@ def lerp(a, b, t): return a + (b - a) * t
 dm = cv2.resize(cv2.imread(C["diecut_mask"], 0), (W, H), interpolation=cv2.INTER_NEAREST) > 127
 _e = int(4 * K); dm[:_e] = dm[_e]; dm[-_e:] = dm[-_e - 1]; VIS = (~dm).astype(np.float32)[..., None]
 n, lab = cv2.connectedComponents((~dm).astype(np.uint8))
+# Dec 2 (client): the screen has a PHYSICAL die-cut frame; their own videos have no drawn bands. NOBANDS=1 -> no black bands:
+# band pixels take the picture under them, or (where a panel draws nothing) the nearest panel pixel, so the frame does the masking.
+NOBANDS = os.environ.get("NOBANDS") == "1"
+BAND = ~(VIS[..., 0] > 0.5)
+if NOBANDS:
+    from scipy import ndimage as _nd
+    _iy, _ix = _nd.distance_transform_edt(BAND, return_distances=False, return_indices=True)
+    VIS = np.ones_like(VIS)
+def fill_bands(out):
+    if not NOBANDS: return out
+    near = out[_iy, _ix]; lum = out.mean(2, keepdims=True); w = np.clip(lum / 12.0, 0, 1) * BAND[..., None] + (~BAND)[..., None]
+    return out * w + near * (1 - w)
 comps = sorted([(np.mean(np.where(lab == i)[1]), i) for i in range(1, n) if (lab == i).sum() > 2000 * K * K])
 MASK = {k: (lab == i) for k, (_, i) in zip(["L", "C", "R"], comps[:3])}
 BOX = {k: (np.where(m)[1].min(), np.where(m)[0].min(), np.where(m)[1].max() + 1, np.where(m)[0].max() + 1) for k, m in MASK.items()}
