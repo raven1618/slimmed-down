@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orizon · Hero reel Puma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a director's shot board, confident and fast to read
+   IDEA: the reel's own animatic: a strip of 9:16 frames with timecodes, played live
+   PICTURE: the player (current frame, large, animating) beside the full strip
+   COLOUR and TYPE: Orizon brand: night #0F0F1A, orange #E8541A, Archivo + IBM Plex
+   LAYOUT: player + shot notes on top, then the board of 10 panels */
+:root{color-scheme:dark;--bg:#0F0F1A;--card:#14142A;--line:#252540;--fg:#F0F0F0;--mu:#A3A3B8;--or:#E8541A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font:900 clamp(32px,5vw,52px)/1.05 Archivo,sans-serif;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mu);margin:0 0 28px;max-width:70ch}
+.top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.screen{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.screen img.go{animation:kb var(--d) linear forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.flash{position:absolute;inset:0;background:var(--or);opacity:0;pointer-events:none}
+.flash.on{animation:fl .22s ease-out}
+@keyframes fl{0%{opacity:.55}100%{opacity:0}}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--or)}
+.ctl{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+button{font:700 16px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button.p{background:var(--or);border-color:var(--or)}button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.tc{font:500 15px "IBM Plex Mono",monospace;color:var(--or);white-space:nowrap}
+.now h2{font:900 clamp(28px,3.4vw,40px)/1.05 Archivo,sans-serif;margin:6px 0 14px}
+.now dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 16px;margin:0}
+.now dt{color:var(--mu);font-size:14px}.now dd{margin:0}
+.src{font-size:14px;color:var(--mu)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.pan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.pan.on{border-color:var(--or);box-shadow:0 0 0 1px var(--or)}
+.pan img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block}
+.pan b{display:block;font:700 16px Archivo,sans-serif;margin:8px 2px 0}.pan span{display:block;margin:0 2px 4px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.note h3{font:700 20px Archivo,sans-serif;margin:0 0 8px}.note ul{margin:0;padding-left:18px;color:var(--mu)}
+@media(max-width:700px){.top{grid-template-columns:1fr}.screen{max-width:340px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.screen img.go,.flash.on{animation:none}}
+</style></head><body>
+<div class="band">
+<h1>Hero reel · De un guion a 5 pantallas</h1>
+<p class="sub">Storyboard en bloque para el reel de Orizon sobre la Convención de Operadores de Puma Energy. 9:16, unos 36 s. Estilo: flujo de trabajo en vivo dentro de una interfaz con la marca Orizon, como los explainers de Higgsfield. Todos los cuadros están hechos con material real del proyecto.</p>
+<div class="top">
+ <div><div class="screen" id="scr"><img id="img" alt=""><div class="flash" id="fl"></div></div>
+  <div class="bar"><i id="pr"></i></div>
+  <div class="ctl"><button class="p" id="play">Reproducir animatic</button><button id="prev">Anterior</button><button id="next">Siguiente</button></div></div>
+ <div class="now" id="now"></div>
+</div></div>
+<div class="band"><div class="board" id="board"></div></div>
+<div class="band"><div class="notes">
+ <div class="note"><h3>Lenguaje visual</h3><ul><li>Interfaz "Orizon Studio": fondo noche, botones naranja con +, cursor que hace clic en cada paso.</li><li>Cortes cada 0,5–1 s al ritmo de la música; el resultado de cada clic se abre a pantalla completa.</li><li>Chips de vidrio flotando sobre el video, barra de línea de tiempo con el tramo activo en naranja.</li><li>Comparaciones INPUT / FINAL y grillas de variantes, como en la referencia.</li></ul></div>
+ <div class="note"><h3>Sonido</h3><ul><li>Pista con build-up y golpes en cada clic.</li><li>Sonidos de interfaz: clic, whoosh en cada apertura.</li><li>En la esfera, el latido; en el cierre, la música épica de la apertura.</li></ul></div>
+ <div class="note"><h3>Pendiente</h3><ul><li>Logo y tipografía oficiales de Orizon: los colores y fuentes salen de la propuesta Orizon que hicimos; confirmar o enviar el manual.</li><li>Handle de Instagram para el cierre (aquí "@ORIZON").</li><li>Versión 16:9 para LinkedIn, del mismo montaje.</li></ul></div>
+</div></div>
+<script>
+{
+const S=[
+["0:00","0:02.5","Hook","La esfera real cierra con 2027 · A JUGAR EN GRANDE. Congelado, rebobinado rápido y golpe de título.","Título en dos líneas: DE UN GUION / A 5 PANTALLAS (blanco y naranja).","Video de celular del evento (Drive)"],
+["0:02.5","0:05","El brief","La ventana Orizon Studio se abre; caen las tarjetas del brief: pixel map, UV de la esfera, fotos de los 7 speakers, guion de BRICK. Clic en Crear proyecto.","Botón naranja Crear proyecto +; cursor.","Fotos de proceso (Drive) y fotos originales"],
+["0:05","0:08","Foto a key art","Foto plana del speaker a la izquierda; clic y el lado FINAL se revela con el barrido de luz verde detrás.","Etiquetas INPUT / FINAL, botón Recortar + iluminar.","Foto original de Andrés Cepede y cuadro final del teaser"],
+["0:08","0:10.5","Animar","La foto cobra vida: el walk-in a pantalla completa. La línea de tiempo marca el tramo usado.","Chip de vidrio Animar · walk-in; línea de tiempo.","Clip de animación IA del speaker"],
+["0:10.5","0:13.5","Escenas 360°","Grilla de 4 escenas ojo de pez generadas; el cursor elige una, que se expande a pantalla completa.","Botón Generar 4 variantes +, borde naranja en la elegida.","Placas fisheye de la esfera"],
+["0:13.5","0:17","Motion design","Las capas del teaser se separan en 3D (placa IA, speaker, KV y texto) y se vuelven a juntar en el cuadro final.","Etiquetas por capa, línea de tiempo.","Capas reales del teaser"],
+["0:17","0:21","Mapeo a la pantalla","Pantalla del operador con la X roja de la medición en sitio, y corte al escenario real con el teaser encajado.","Etiquetas MEDIDO EN SITIO y 7296 × 1344 · FINAL, botón Ajustar a la máscara real.","Foto del operador (Drive) y foto del escenario"],
+["0:21","0:25","La esfera","El video plano UV se envuelve en una esfera 3D que gira y hace match cut con la esfera real en el salón.","Chip Envolver en 3D.","Cuadro UV de la apertura y foto oficial de la esfera"],
+["0:25","0:31","El evento","Montaje rápido al ritmo: speakers frente a sus teasers, el panel, invitados con la esfera.","Sin interfaz: solo el resultado.","Fotos oficiales (Pixieset)"],
+["0:31","0:36","Cierre","Logo Orizon, línea de servicio y cifras del proyecto; créditos.","5 pantallas · 7 teasers · 1 esfera LED 360°; Con HighBTL · Guion BRICK · Puma Energy.","Gráfica Orizon"]];
+const sec=t=>{const[m,s]=t.split(":");return +m*60+ +s};
+const $=id=>document.getElementById(id), img=$("img"), fl=$("fl");
+let i=0,timer=null,playing=false;
+$("board").innerHTML=S.map((s,k)=>`<button class="pan" data-k="${k}"><img src="f/f${String(k+1).padStart(2,"0")}.jpg" alt="Cuadro ${k+1}" loading="lazy"><b>${k+1} · ${s[2]}</b><span class="tc">${s[0]}–${s[1]}</span></button>`).join("");
+function show(k,anim){
+ i=(k+S.length)%S.length;const s=S[i],d=sec(s[1])-sec(s[0]);
+ img.src=`f/f${String(i+1).padStart(2,"0")}.jpg`;img.alt=s[2];
+ img.classList.remove("go");void img.offsetWidth;if(anim){img.style.setProperty("--d",d+"s");img.classList.add("go");fl.classList.remove("on");void fl.offsetWidth;fl.classList.add("on")}
+ $("now").innerHTML=`<span class="tc">Cuadro ${i+1} de ${S.length} · ${s[0]}–${s[1]} · ${d.toFixed(1)} s</span><h2>${s[2]}</h2><dl><dt>Qué pasa</dt><dd>${s[3]}</dd><dt>Interfaz y texto</dt><dd>${s[4]}</dd><dt>Material</dt><dd class="src">${s[5]}</dd></dl>`;
+ document.querySelectorAll(".pan").forEach((p,n)=>p.classList.toggle("on",n===i));
+ $("pr").style.width=(sec(s[1])/sec(S[S.length-1][1])*100)+"%";
+ return d}
+function step(){const d=show(i,true);timer=setTimeout(()=>{if(i===S.length-1){stop();return}i++;step()},d*1000)}
+function stop(){playing=false;clearTimeout(timer);$("play").textContent="Reproducir animatic"}
+$("play").onclick=()=>{if(playing){stop();return}playing=true;$("play").textContent="Pausa";if(i===S.length-1)i=0;step()};
+$("prev").onclick=()=>{stop();show(i-1)};$("next").onclick=()=>{stop();show(i+1)};
+$("board").onclick=e=>{const p=e.target.closest(".pan");if(p){stop();show(+p.dataset.k);window.scrollTo({top:0,behavior:"smooth"})}};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+show(0);
+}
+</script></body></html>
