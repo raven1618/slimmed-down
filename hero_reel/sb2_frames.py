@@ -47,13 +47,13 @@ def slam(c,lines,y,size=74):
 def handle(c): logo(c,"word_white.png",(24,Hh-44),96,200)
 out={}
 # 1 hook: official sphere photo, punch-in
-c=cover(load(P+"experencia_014.jpg"),W,Hh,0.5,0.55); glass(c,(24,90),"Puma Energy · Convención 2026"); handle(c); out[1]=c
+c=cover(load(P+"experencia_014.jpg"),W,Hh,0.5,0.55); glass(c,(24,90),"Puma Energy · Convención 2026"); slam(c,[("DE UN GUION",WH),("A 5 PANTALLAS",AC)],700,60); handle(c); out[1]=c
 # 2 title slam
 c=cover(load(P+"experencia_014.jpg"),W,Hh,0.5,0.55).point(lambda v:v*0.35)
 logo(c,"mark_white.png",(170,170),200); slam(c,[("ORIZON",WH),("AI STUDIO",AC)],420,90)
 d=ImageDraw.Draw(c); d.rounded_rectangle((26,640,330,686),23,fill=WH); d.text((44,648),"DE UN GUION A 5 PANTALLAS",font=F("bold",19),fill=NAVY); out[2]=c
 # 3 brief in UI
-c=canvas(); window(c,(16,110,W-16,830),"Orizon AI Studio · Nuevo proyecto"); d=ImageDraw.Draw(c)
+c=canvas(); window(c,(16,110,W-16,830),"Nuevo proyecto"); d=ImageDraw.Draw(c)
 d.text((34,172),"Brief",font=F("black",34),fill=WH); d.text((34,214),"Puma Energy · Convención de Operadores",font=F("med",17),fill=MU)
 for i,(p,t) in enumerate([(H+"in_drive/phone_pixelmap.jpg","Pixel map"),(H+"in_drive/pixelmap_sphere.jpg","Esfera UV"),(S+"cepede/close/cepede_photo_original.jpg","7 speakers")]):
     x=34+i*160; c.paste(cover(load(p),148,250),(x,256)); tag(c,(x+6,264),t)
@@ -61,7 +61,7 @@ d.rounded_rectangle((34,540,W-34,660),12,fill=(20,38,52)); d.text((52,556),"Guio
 for k in range(3): d.rounded_rectangle((52,592+k*20,W-70-k*70,601+k*20),4,fill=LN)
 chip(c,(34,720),"Crear proyecto"); handle(c); out[3]=c
 # 4 input / final
-c=canvas(); window(c,(16,110,W-16,830),"Orizon AI Studio · Foto → key art")
+c=canvas(); window(c,(16,110,W-16,830),"Foto → key art")
 c.paste(cover(load(S+"cepede/close/cepede_photo_original.jpg"),250,520,0.5,0.2),(20,160)); c.paste(cover(load(H+"sb/src_final.png"),250,520,0.45,0.3),(272,160))
 tag(c,(28,168),"INPUT"); tag(c,(280,168),"FINAL",True); chip(c,(34,720),"Recortar + iluminar"); handle(c); out[4]=c
 # 5a/5b/5c camera dynamics
@@ -71,7 +71,7 @@ c=canvas(DEEP); ims=[load(O+f"src_spin_{t}.png") for t in ("0.3","1.1","1.9")]
 for i,im in enumerate(ims): c.paste(cover(im,300,300),(120,60+i*290))
 glass(c,(24,880-120),"Transición camión → barco","Un solo plano continuo"); timeline(c,880,(0.66,0.95)); out[7]=c
 # 8 variants grid
-c=canvas(); window(c,(16,110,W-16,830),"Orizon AI Studio · Escenas 360°")
+c=canvas(); window(c,(16,110,W-16,830),"Escenas 360°")
 for i,n in enumerate(["F1","F2","F3","F4"]):
     x=24+(i%2)*250; y=170+(i//2)*250; c.paste(cover(load(S+f"esfera_in/fisheye/{n}.png"),236,236),(x,y))
     if i==2: ImageDraw.Draw(c).rounded_rectangle((x-5,y-5,x+241,y+241),10,outline=AC,width=5)
@@ -84,12 +84,12 @@ for i,(L,n) in enumerate([(cover(load(S+"esfera_in/fisheye/F2.png"),360,210),"Pl
     ImageDraw.Draw(c).rectangle((x+40,y,x+w,y+h),outline=AC if i==2 else LN,width=3); tag(c,(x+50,y+8),n,i==2)
 timeline(c,880,(0.4,0.7)); out[9]=c
 # 10 mapping
-c=canvas(); window(c,(16,110,W-16,830),"Orizon AI Studio · Mapeo pantalla")
+c=canvas(); window(c,(16,110,W-16,830),"Mapeo pantalla")
 c.paste(cover(load(H+"in_drive/resolume_cepede_x.jpg"),W-48,300,0.5,0.6),(24,160)); tag(c,(32,168),"Medido en sitio",True)
 c.paste(cover(load(P+"conferencia_000.jpg"),W-48,300,0.5,0.5),(24,470)); tag(c,(32,478),"7296 × 1344 · final")
 chip(c,(34,772),"Ajustar a la máscara",False); out[10]=c
 # 11 sphere
-c=canvas(); window(c,(16,110,W-16,830),"Orizon AI Studio · Esfera LED")
+c=canvas(); window(c,(16,110,W-16,830),"Esfera LED")
 c.paste(cover(load(H+"sb/src_equi.png"),W-48,230),(24,160)); tag(c,(32,168),"UV 2688 × 1296")
 c.paste(cover(load(P+"experencia_015.jpg"),W-48,330,0.5,0.55),(24,400)); tag(c,(32,408),"Final",True)
 glass(c,(250,750),"Envolver en 3D"); out[11]=c
@@ -129,7 +129,7 @@ C1=mark_layer(0.8,W/2,Hh/2+20,reveal=1.0,inner=montage,glow=0.7)
 C2=canvas(); logo(C2,"lockup_white.png",(130,170),280); d=ImageDraw.Draw(C2); t="AI STUDIO"; f=F("slam",40); d.text(((W-d.textlength(t,font=f))/2,570),t,font=f,fill=AC)
 t="Contenido con IA para eventos"; f=F("med",22); d.text(((W-d.textlength(t,font=f))/2,630),t,font=f,fill=MU)
 t="Con HighBTL · Guion BRICK · Puma Energy"; f=F("med",16); d.text(((W-d.textlength(t,font=f))/2,880),t,font=f,fill=MU)
-order=[P1,P2,P3,out[1],out[2],out[3],out[4],out[5],out[6],out[7],out[8],out[9],out[10],out[11],out[12],C1,C2]
+order=[P1,P2,P3,out[1],out[3],out[4],out[5],out[6],out[7],out[8],out[9],out[10],out[11],out[12],C1,C2]
 import glob,os
 for f_ in glob.glob(O+"f??.jpg"): os.remove(f_)
 for k,im in enumerate(order,1): im.save(O+f"f{k:02d}.jpg",quality=86)
