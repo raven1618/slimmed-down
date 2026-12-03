@@ -44,7 +44,7 @@ button.p{background:var(--or);border-color:var(--or)}button:focus-visible{outlin
 </style></head><body>
 <div class="band">
 <h1>Hero reel · De un guion a 5 pantallas</h1>
-<p class="sub">Storyboard en bloque para el reel de Orizon sobre la Convención de Operadores de Puma Energy. 9:16, unos 36 s. Estilo: flujo de trabajo en vivo dentro de una interfaz con la marca Orizon, como los explainers de Higgsfield. Todos los cuadros están hechos con material real del proyecto.</p>
+<p class="sub">Storyboard en bloque para el reel de Orizon sobre la Convención de Operadores de Puma Energy. 9:16, unos 42 s, con Roque Santa Cruz, Paulo da Silva y Manuel Ferreira como figuras destacadas. Estilo: flujo de trabajo en vivo dentro de una interfaz con la marca Orizon, como los explainers de Higgsfield. Todos los cuadros están hechos con material real del proyecto.</p>
 <div class="top">
  <div><div class="screen" id="scr"><img id="img" alt=""><div class="flash" id="fl"></div></div>
   <div class="bar"><i id="pr"></i></div>
@@ -61,15 +61,17 @@ button.p{background:var(--or);border-color:var(--or)}button:focus-visible{outlin
 {
 const S=[
 ["0:00","0:02.5","Hook","La esfera real cierra con 2027 · A JUGAR EN GRANDE. Congelado, rebobinado rápido y golpe de título.","Título en dos líneas: DE UN GUION / A 5 PANTALLAS (blanco y naranja).","Video de celular del evento (Drive)"],
-["0:02.5","0:05","El brief","La ventana Orizon Studio se abre; caen las tarjetas del brief: pixel map, UV de la esfera, fotos de los 7 speakers, guion de BRICK. Clic en Crear proyecto.","Botón naranja Crear proyecto +; cursor.","Fotos de proceso (Drive) y fotos originales"],
+["0:02.5","0:05","El brief","La ventana Orizon Studio se abre; caen las tarjetas del brief: pixel map, UV de la esfera, fotos de los speakers, guion de BRICK. Clic en Crear proyecto.","Botón naranja Crear proyecto +; cursor.","Fotos de proceso (Drive) y fotos originales"],
 ["0:05","0:08","Foto a key art","Foto plana del speaker a la izquierda; clic y el lado FINAL se revela con el barrido de luz verde detrás.","Etiquetas INPUT / FINAL, botón Recortar + iluminar.","Foto original de Andrés Cepede y cuadro final del teaser"],
 ["0:08","0:10.5","Animar","La foto cobra vida: el walk-in a pantalla completa. La línea de tiempo marca el tramo usado.","Chip de vidrio Animar · walk-in; línea de tiempo.","Clip de animación IA del speaker"],
 ["0:10.5","0:13.5","Escenas 360°","Grilla de 4 escenas ojo de pez generadas; el cursor elige una, que se expande a pantalla completa.","Botón Generar 4 variantes +, borde naranja en la elegida.","Placas fisheye de la esfera"],
-["0:13.5","0:17","Motion design","Las capas del teaser se separan en 3D (placa IA, speaker, KV y texto) y se vuelven a juntar en el cuadro final.","Etiquetas por capa, línea de tiempo.","Capas reales del teaser"],
-["0:17","0:21","Mapeo a la pantalla","Pantalla del operador con la X roja de la medición en sitio, y corte al escenario real con el teaser encajado.","Etiquetas MEDIDO EN SITIO y 7296 × 1344 · FINAL, botón Ajustar a la máscara real.","Foto del operador (Drive) y foto del escenario"],
-["0:21","0:25","La esfera","El video plano UV se envuelve en una esfera 3D que gira y hace match cut con la esfera real en el salón.","Chip Envolver en 3D.","Cuadro UV de la apertura y foto oficial de la esfera"],
-["0:25","0:31","El evento","Montaje rápido al ritmo: speakers frente a sus teasers, el panel, invitados con la esfera.","Sin interfaz: solo el resultado.","Fotos oficiales (Pixieset)"],
-["0:31","0:36","Cierre","Logo Orizon, línea de servicio y cifras del proyecto; créditos.","5 pantallas · 7 teasers · 1 esfera LED 360°; Con HighBTL · Guion BRICK · Puma Energy.","Gráfica Orizon"]];
+["0:13.5","0:17","Motion design","Las capas del teaser de Roque + Paulo se separan en 3D (placa, Roque en la selección, tarjeta ROQUE + PAULO) y se vuelven a juntar.","Etiquetas por capa, línea de tiempo.","Capas reales del teaser Roque + Paulo"],
+["0:17","0:20.5","Leyendas","El teaser ROQUE + PAULO en la interfaz y corte a Roque Santa Cruz y Paulo da Silva en vivo en el escenario.","TEASER / EN VIVO; zócalo naranja ROQUE + PAULO.","Teaser final y fotos oficiales (Pixieset)"],
+["0:20.5","0:23.5","Manuel Ferreira","Su tarjeta del teaser al lado de la foto en vivo dando su charla; el zócalo entra con un golpe.","TEASER / EN VIVO; zócalo MANUEL FERREIRA · Ex ministro de Economía.","Teaser final y foto oficial"],
+["0:23.5","0:27.5","Mapeo a la pantalla","Pantalla del operador con la X roja de la medición en sitio, y corte al escenario real con el teaser encajado.","Etiquetas MEDIDO EN SITIO y 7296 × 1344 · FINAL, botón Ajustar a la máscara real.","Foto del operador (Drive) y foto del escenario"],
+["0:27.5","0:31.5","La esfera","El video plano UV se envuelve en una esfera 3D que gira y hace match cut con la esfera real en el salón.","Chip Envolver en 3D.","Cuadro UV de la apertura y foto oficial de la esfera"],
+["0:31.5","0:37","El evento","Montaje al ritmo con las figuras: Roque en el panel, Manuel en su charla, el panel completo, invitados con la esfera.","Sin interfaz: solo el resultado.","Fotos oficiales (Pixieset)"],
+["0:37","0:42","Cierre","Logo Orizon, línea de servicio, cifras del proyecto y los nombres de las figuras; créditos.","5 pantallas · 7 teasers · 1 esfera LED 360°; Roque Santa Cruz · Paulo da Silva · Manuel Ferreira; Con HighBTL · Guion BRICK · Puma Energy.","Gráfica Orizon"]];
 const sec=t=>{const[m,s]=t.split(":");return +m*60+ +s};
 const $=id=>document.getElementById(id), img=$("img"), fl=$("fl");
 let i=0,timer=null,playing=false;
