@@ -65,11 +65,12 @@ def ls_tex(nt):
 lm = emit_mat("ls_m", ls_tex); lp.data.materials.append(lm)
 key(lm.node_tree.nodes["swap"].inputs[0], "default_value", [(96, 0.0), (97, 1.0)], "LINEAR")
 key(cp, "hide_render", [(1, False), (97, True)], "CONSTANT")
+key(slab, "hide_render", [(1, False), (73, True)], "CONSTANT")   # dissolved glass removed (no overlap with the screen glass)
 
 # ---- card motion: settle, then the cropped piece flies into the slot (lands f94)
 card.location = (0, 0, 0)
 key(card, "location", [(1, (0, 0, -0.02)), (84, (0, 0, 0.02))], "SINE")
-key(card, "location", [(96, PS)], "EXPO")
+key(card, "location", [(96, (PS[0] + 0.004 * math.sin(TH), PS[1] - 0.004 * math.cos(TH), PS[2]))], "EXPO")   # a hair in front of the screen
 key(card, "rotation_euler", [(1, (0, 0, 0)), (84, (0, 0, 0))], "SINE")
 key(card, "rotation_euler", [(96, (0, 0, TH))], "EXPO")
 
@@ -86,7 +87,8 @@ key(cam, "location", [(70, (0.12, -3.35, 0.06)), (84, (0.05, -3.5, 0.06))], "SIN
 key(cam, "location", [(97, CE), (100, CE)], "EXPO")
 key(tgt, "location", [(1, (0, 0, 0)), (84, (0, 0, 0))], "SINE")
 key(tgt, "location", [(96, (PS[0] + 0.35 * math.cos(TH), PS[1] + 0.35 * math.sin(TH), 0)), (100, (PS[0] + 0.25 * math.cos(TH), PS[1] + 0.25 * math.sin(TH), 0))], "EXPO")
-if ONE:
+if ONE and ONE > 0:
     sc.frame_set(ONE); sc.render.filepath = f"{OUT}/f{ONE:04d}.png"; bpy.ops.render.render(write_still=True)
 else:
+    sc.frame_start = int(sys.argv[3]) if len(sys.argv) > 3 else 1
     sc.render.filepath = f"{OUT}/f"; bpy.ops.render.render(animation=True)
