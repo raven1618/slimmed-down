@@ -35,35 +35,49 @@ def mat(name, color=(1, 1, 1, 1), rough=0.5, img=None, estr=0.0, emitc=None):
 # the sphere (seen from inside)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=14, segments=96, ring_count=48); sph = bpy.context.object
 bpy.ops.object.shade_smooth(); m = bpy.data.materials.new("sph"); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
-t = nt.nodes.new("ShaderNodeTexImage"); t.image = img; e = nt.nodes.new("ShaderNodeEmission"); e.inputs[1].default_value = 0.96
+t = nt.nodes.new("ShaderNodeTexImage"); t.image = img; e = nt.nodes.new("ShaderNodeEmission"); e.inputs[1].default_value = 0.86
 nt.links.new(t.outputs["Color"], e.inputs[0]); nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs[0]); sph.data.materials.append(m)
 # soft floor glow / horizon line in Orizon cyan
 bpy.ops.mesh.primitive_torus_add(major_radius=13.6, minor_radius=0.02, location=(0, 0, -1.6)); ring = bpy.context.object
 ring.data.materials.append(mat("ringm", (0.24, 0.88, 1, 1), estr=3.0, emitc=(0.24, 0.88, 1, 1)))
 
+import bmesh
+def rrect(name, w, h, r, seg=16):
+    # rounded rectangle in the XZ plane, facing -Y, with UVs fitted to its bounds (explicit arcs)
+    pts = []
+    for cx, cz, a0 in [(w/2 - r, -h/2 + r, -90), (w/2 - r, h/2 - r, 0), (-w/2 + r, h/2 - r, 90), (-w/2 + r, -h/2 + r, 180)]:
+        for i in range(seg + 1):
+            t = math.radians(a0 + 90 * i / seg); pts.append((cx + r * math.cos(t), 0, cz + r * math.sin(t)))
+    me = bpy.data.meshes.new(name); me.from_pydata(pts, [], [list(range(len(pts)))])
+    me.update(); uv = me.uv_layers.new()
+    for l in me.loops:
+        v = me.vertices[l.vertex_index].co; uv.data[l.index].uv = ((v.x + w/2) / w, (v.z + h/2) / h)
+    o = bpy.data.objects.new(name, me); sc.collection.objects.link(o)
+    if me.polygons[0].normal.y > 0: print("WARN normal", name)
+    return o
 def panel(name, path, h, loc, rot, frame=True):
     im = bpy.data.images.load(path); ar = im.size[0] / im.size[1]; w_ = h * ar
-    # thick glass slab: the photo is sealed inside it
-    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot); b = bpy.context.object; b.name = name + "_slab"
-    b.scale = (w_ + 0.2, 0.16, h + 0.2); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    bev = b.modifiers.new("b", "BEVEL"); bev.width = 0.025; bev.segments = 4; bpy.ops.object.shade_smooth()
+    m_ = 0.11; W_, H_ = w_ + 2 * m_, h + 2 * m_; R = min(W_, H_) * 0.12
+    # liquid-glass slab: rounded rect, thick, pillowed edges that lens what is behind
+    b = rrect(name + "_slab", W_, H_, R); b.location = loc; b.rotation_euler = rot
+    so = b.modifiers.new("s", "SOLIDIFY"); so.thickness = 0.14; so.offset = 0
+    bv = b.modifiers.new("b", "BEVEL"); bv.width = 0.068; bv.segments = 10; bv.limit_method = "ANGLE"; bv.angle_limit = math.radians(60)
+    for p_ in b.data.polygons: p_.use_smooth = True
     g_ = bpy.data.materials.new(name + "_glass"); g_.use_nodes = True; pb = g_.node_tree.nodes["Principled BSDF"]
-    pb.inputs["Base Color"].default_value = (0.7, 0.9, 0.97, 1); pb.inputs["Roughness"].default_value = 0.03
-    pb.inputs["Transmission Weight"].default_value = 1.0; pb.inputs["IOR"].default_value = 1.45
+    pb.inputs["Base Color"].default_value = (1, 1, 1, 1); pb.inputs["Roughness"].default_value = 0.06
+    pb.inputs["Transmission Weight"].default_value = 1.0; pb.inputs["IOR"].default_value = 1.6
+    pb.inputs["Coat Weight"].default_value = 1.0; pb.inputs["Coat Roughness"].default_value = 0.02
     b.data.materials.append(g_)
-    # glowing edges (thin cyan light along every edge of the slab)
-    bpy.ops.mesh.primitive_cube_add(size=1); e_ = bpy.context.object; e_.name = name + "_edge"
-    e_.scale = (w_ + 0.205, 0.165, h + 0.205); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    wf = e_.modifiers.new("w", "WIREFRAME"); wf.thickness = 0.008; e_.parent = b
-    e_.data.materials.append(mat(name + "_edgem", (0.05, 0.7, 1, 1), estr=1.0, emitc=(0.05, 0.7, 1, 1)))
-    bpy.ops.mesh.primitive_plane_add(size=1); p = bpy.context.object; p.name = name
-    p.scale = (w_, h, 1); p.rotation_euler = (math.radians(90), 0, 0); bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
-    p.parent = b; p.location = (0, 0.04, 0)
+    # the content: a rounded card floating inside the glass
+    p = rrect(name, w_, h, R * 0.7); p.parent = b; p.location = (0, 0.012, 0)
     m = bpy.data.materials.new(name + "_m"); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = im; e = nt.nodes.new("ShaderNodeEmission")
     nt.links.new(t.outputs["Color"], e.inputs[0]); nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs[0]); p.data.materials.append(m)
     return b
 
+# soft key light from above-front: specular rims on the glass
+ld = bpy.data.lights.new("key", "AREA"); ld.shape = "RECTANGLE"; ld.size = 8; ld.size_y = 0.25; ld.energy = 500; kl = bpy.data.objects.new("key", ld); sc.collection.objects.link(kl)
+kl.location = (-2.5, -3.0, 6.0); kl.rotation_euler = (math.radians(35), 0, math.radians(-25))
 # ingredients, arranged in depth around the camera path
 panel("teaser", H + "sb/src_teaser.png", 1.1, (0.2, 5.0, 1.35), (math.radians(4), 0, math.radians(-4)))
 panel("speaker", S + "cepede/close/cepede_photo_original.jpg", 1.5, (-1.35, 2.4, 0.25), (0, 0, math.radians(20)))
