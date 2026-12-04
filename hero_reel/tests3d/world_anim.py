@@ -77,9 +77,9 @@ tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt)
 c = cam.constraints.new("TRACK_TO"); c.target = tgt; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"; cd.dof.focus_object = tgt
 # speed ramp: fly in fast from the portal (sphere wall) and brake; slow drift; accelerate into the archive panel (next section)
 key(cam, "location", [(1, (0.0, -13.2, 0.7)), (16, (0.35, -1.6, 0.35))], "EXPO")
-key(cam, "location", [(78, (-0.45, -0.6, 0.15))], "SINE")
+key(cam, "location", [(47, (-0.9, -0.9, 0.55)), (78, (-0.35, 0.1, 0.0))], "SINE")
 key(cam, "location", [(100, (0.95, 1.55, -0.18))], "EXPO")
-key(tgt, "location", [(1, (0.0, 5.0, 1.0)), (16, (0.2, 5.0, 0.8)), (78, (0.4, 4.0, 0.4))], "SINE")
+key(tgt, "location", [(1, (0.0, 5.0, 1.0)), (16, (0.2, 5.0, 0.8)), (47, (0.6, 4.5, 0.6)), (78, (0.9, 3.2, 0.0))], "SINE")
 key(tgt, "location", [(100, (1.35, 2.2, -0.2))], "EXPO")
 def ease(o):
     pass
