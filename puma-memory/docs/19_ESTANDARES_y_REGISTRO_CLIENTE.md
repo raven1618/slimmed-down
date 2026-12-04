@@ -138,3 +138,4 @@ Status: ✅ done and verified · 🔶 in progress · ⛔ rejected approach (don'
 - Brand: Orizon logo only (navy #1A2F40 + white, ring with orbiting dot). Energy, narrative, editing and pacing of Higgsfield explainers adapted to Orizon; accent #3EE0FF is a proposal.
 - Mistake 34: first storyboard ignored the user's stated content (Roque animation, rig fly-by, truck→ship) and the brand direction. Rule: before building, list every element the user named and check each frame against it.
 - Storyboard: hero_reel/storyboard/ (artifact "Orizon · Hero reel Puma"), frames by hero_reel/sb2_frames.py.
+- Dec 4 — "Inside the logo" world (section 1, hero_reel/tests3d/world_anim.py) approved as direction ("looks good, keep making it better"). User request: "the assets to have some thickness to them, like a glass frame, something kind of futuristic, like Minority Report". Status: in progress (glass slab + glowing edge).

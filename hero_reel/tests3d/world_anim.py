@@ -5,7 +5,7 @@ S = "/tmp/claude-0/-home-user-slimmed-down/53c99130-536b-5075-8d31-c2afdb1cd256/
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = "CYCLES"; sc.cycles.samples = 12
-sc.cycles.max_bounces = 3; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transmission_bounces = 0; sc.cycles.volume_bounces = 0
+sc.cycles.max_bounces = 8; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 3; sc.cycles.transmission_bounces = 6; sc.cycles.volume_bounces = 0
 sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.05
 sc.render.fps = 30; sc.frame_start, sc.frame_end = 1, 100
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.6; sc.cycles.use_denoising = True
@@ -43,13 +43,22 @@ ring.data.materials.append(mat("ringm", (0.24, 0.88, 1, 1), estr=3.0, emitc=(0.2
 
 def panel(name, path, h, loc, rot, frame=True):
     im = bpy.data.images.load(path); ar = im.size[0] / im.size[1]; w_ = h * ar
+    # thick glass slab: the photo is sealed inside it
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot); b = bpy.context.object; b.name = name + "_slab"
-    b.scale = (w_ + 0.08, 0.05, h + 0.08); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    bev = b.modifiers.new("b", "BEVEL"); bev.width = 0.04; bev.segments = 5; bpy.ops.object.shade_smooth()
-    b.data.materials.append(mat(name + "_slabm", (0.9, 0.92, 0.95, 1), rough=0.25))
+    b.scale = (w_ + 0.2, 0.16, h + 0.2); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    bev = b.modifiers.new("b", "BEVEL"); bev.width = 0.025; bev.segments = 4; bpy.ops.object.shade_smooth()
+    g_ = bpy.data.materials.new(name + "_glass"); g_.use_nodes = True; pb = g_.node_tree.nodes["Principled BSDF"]
+    pb.inputs["Base Color"].default_value = (0.7, 0.9, 0.97, 1); pb.inputs["Roughness"].default_value = 0.03
+    pb.inputs["Transmission Weight"].default_value = 1.0; pb.inputs["IOR"].default_value = 1.45
+    b.data.materials.append(g_)
+    # glowing edges (thin cyan light along every edge of the slab)
+    bpy.ops.mesh.primitive_cube_add(size=1); e_ = bpy.context.object; e_.name = name + "_edge"
+    e_.scale = (w_ + 0.205, 0.165, h + 0.205); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    wf = e_.modifiers.new("w", "WIREFRAME"); wf.thickness = 0.008; e_.parent = b
+    e_.data.materials.append(mat(name + "_edgem", (0.05, 0.7, 1, 1), estr=1.0, emitc=(0.05, 0.7, 1, 1)))
     bpy.ops.mesh.primitive_plane_add(size=1); p = bpy.context.object; p.name = name
     p.scale = (w_, h, 1); p.rotation_euler = (math.radians(90), 0, 0); bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
-    p.parent = b; p.location = (0, -0.03, 0)
+    p.parent = b; p.location = (0, 0.04, 0)
     m = bpy.data.materials.new(name + "_m"); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = im; e = nt.nodes.new("ShaderNodeEmission")
     nt.links.new(t.outputs["Color"], e.inputs[0]); nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs[0]); p.data.materials.append(m)
