@@ -1,0 +1,172 @@
+[
+ {
+  "id": 1,
+  "start": 0.0,
+  "end": 1.77,
+  "title": "Intro logo + portal",
+  "source": "f02.jpg",
+  "kind": "CODE",
+  "camera": "Top dot pops, traces ring, centre pops; 1 zoom punch into the portal",
+  "transition": "Whip zoom + radial blur through the ring, white flash on the drop"
+ },
+ {
+  "id": 2,
+  "start": 1.77,
+  "end": 3.5,
+  "title": "Hook: sphere + title",
+  "source": "experencia_014.jpg",
+  "kind": "GEN",
+  "camera": "Slow push-in 1.00→1.12 with a slight orbit right; LEDs alive",
+  "transition": "Hard cut on beat; title DE UN GUION / A 5 PANTALLAS slams"
+ },
+ {
+  "id": 3,
+  "start": 3.5,
+  "end": 6.0,
+  "title": "Brief in the interface",
+  "source": "f05.jpg",
+  "kind": "CODE",
+  "camera": "UI window scales in (spring); cards drop in staggered; cursor clicks Crear proyecto",
+  "transition": "Click → result zooms to full screen"
+ },
+ {
+  "id": 4,
+  "start": 6.0,
+  "end": 8.46,
+  "title": "Photo → key art",
+  "source": "f06.jpg",
+  "kind": "CODE",
+  "camera": "INPUT/FINAL wipe left→right on the click; punch-in on FINAL",
+  "transition": "Whip pan right on the 8.46 hit"
+ },
+ {
+  "id": 5,
+  "start": 8.46,
+  "end": 10.69,
+  "title": "Camera 1: archive",
+  "source": "f07.jpg",
+  "kind": "CLIP",
+  "camera": "Roque archive animation (handheld) + timeline segment 1",
+  "transition": "Whip pan right with motion blur"
+ },
+ {
+  "id": 6,
+  "start": 10.69,
+  "end": 12.92,
+  "title": "Camera 2: drone fly-by",
+  "source": "f08.jpg",
+  "kind": "CLIP",
+  "camera": "Oil-rig aerial orbit + timeline segment 2",
+  "transition": "Whip pan right"
+ },
+ {
+  "id": 7,
+  "start": 12.92,
+  "end": 15.15,
+  "title": "Camera 3: truck → ship",
+  "source": "f09.jpg",
+  "kind": "CLIP",
+  "camera": "Truck spins into the tanker, one continuous shot + timeline segment 3",
+  "transition": "Push-through into the grid on the 15.15 hit"
+ },
+ {
+  "id": 8,
+  "start": 15.15,
+  "end": 18.0,
+  "title": "360° scene variants",
+  "source": "f10.jpg",
+  "kind": "CODE",
+  "camera": "Grid of 4 fisheye variants staggers in; cursor picks one; it expands",
+  "transition": "Selected tile scales up to fill the frame"
+ },
+ {
+  "id": 9,
+  "start": 18.0,
+  "end": 21.84,
+  "title": "Motion design layers",
+  "source": "f11.jpg",
+  "kind": "CODE",
+  "camera": "Teaser layers explode apart in 3D (parallax), then snap together",
+  "transition": "Final frame slides into the stage screen"
+ },
+ {
+  "id": 10,
+  "start": 21.84,
+  "end": 25.0,
+  "title": "Mapping to the stage",
+  "source": "conferencia_000.jpg",
+  "kind": "GEN",
+  "camera": "Operator screen (UI) → real stage: slow dolly forward toward the screen",
+  "transition": "Match cut: stage screen → flat sphere UV"
+ },
+ {
+  "id": 11,
+  "start": 25.0,
+  "end": 28.53,
+  "title": "The sphere",
+  "source": "experencia_015.jpg",
+  "kind": "GEN",
+  "camera": "UV frame wraps onto a 3D sphere (code) → match cut to the real sphere: orbit left",
+  "transition": "Hard cut on the 28.53 hit"
+ },
+ {
+  "id": 12,
+  "start": 28.53,
+  "end": 29.9,
+  "title": "Event 1: speaker + teaser",
+  "source": "conferencia_032.jpg",
+  "kind": "GEN",
+  "camera": "Lateral truck left→right, slight push",
+  "transition": "Cut on beat"
+ },
+ {
+  "id": 13,
+  "start": 29.9,
+  "end": 31.25,
+  "title": "Event 2: Roque on the panel",
+  "source": "conferencia_119.jpg",
+  "kind": "GEN",
+  "camera": "Slow push-in on the face, tiny handheld drift",
+  "transition": "Cut on beat"
+ },
+ {
+  "id": 14,
+  "start": 31.25,
+  "end": 32.6,
+  "title": "Event 3: Manuel's talk",
+  "source": "conferencia_073.jpg",
+  "kind": "GEN",
+  "camera": "Push-in with a slight tilt up",
+  "transition": "Cut on beat"
+ },
+ {
+  "id": 15,
+  "start": 32.6,
+  "end": 33.95,
+  "title": "Event 4: guest + sphere",
+  "source": "sociales_249.jpg",
+  "kind": "GEN",
+  "camera": "Slow orbit right around the sphere",
+  "transition": "Cut on beat"
+ },
+ {
+  "id": 16,
+  "start": 33.95,
+  "end": 35.2,
+  "title": "Event 5: full panel",
+  "source": "conferencia_131.jpg",
+  "kind": "GEN",
+  "camera": "Pull-back (dolly out) revealing the stage",
+  "transition": "Ring forms around the frame: portal exit"
+ },
+ {
+  "id": 17,
+  "start": 35.2,
+  "end": 38.0,
+  "title": "Closing: portal out + logo",
+  "source": "f16.jpg",
+  "kind": "CODE",
+  "camera": "Event shrinks inside the ring; centre closes into the dot; top dot settles; wordmark + AI STUDIO",
+  "transition": "End"
+ }
+]
